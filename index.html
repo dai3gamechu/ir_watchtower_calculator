@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="IR見張り台の建設・解体に必要なセメント量と、不足分が貯まるまでの時間を計算します。">
+  <title>IR 見張り台 セメント計算ツール</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-overlay"></div>
+
+  <main class="app-shell">
+    <header class="hero">
+      <p class="eyebrow">DOOMSDAY : LAST SURVIVORS</p>
+      <h1>IR 見張り台<br class="mobile-only"> セメント計算ツール</h1>
+      <p class="hero-description">
+        見張り台の建設・解体に必要なセメント量と、<br class="desktop-only">
+        不足している場合の必要時間を計算します。
+      </p>
+    </header>
+
+    <section class="card input-card" aria-labelledby="input-heading">
+      <h2 id="input-heading" class="sr-only">入力</h2>
+
+      <div class="input-section">
+        <h3 class="section-title"><span class="section-mark"></span>現在の状況</h3>
+
+        <div class="form-grid">
+          <label class="field">
+            <span class="field-label">現在のセメント所持数</span>
+            <span class="input-with-unit">
+              <input id="cementOwned" type="number" min="0" step="0.1" inputmode="decimal" placeholder="例：50.5">
+              <span class="unit">k</span>
+            </span>
+          </label>
+
+          <label class="field">
+            <span class="field-label">現在の見張り台数</span>
+            <span class="input-with-unit">
+              <input id="currentTowers" type="number" min="0" step="1" inputmode="numeric" placeholder="例：6">
+              <span class="unit">基</span>
+            </span>
+          </label>
+
+          <label class="field">
+            <span class="field-label">解体する見張り台数</span>
+            <span class="input-with-unit">
+              <input id="demolishTowers" type="number" min="0" step="1" inputmode="numeric" placeholder="例：2">
+              <span class="unit">基</span>
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <div class="input-section">
+        <h3 class="section-title"><span class="section-mark"></span>これからの予定</h3>
+
+        <div class="form-grid">
+          <label class="field">
+            <span class="field-label">建設する見張り台数</span>
+            <span class="input-with-unit">
+              <input id="buildTowers" type="number" min="0" step="1" inputmode="numeric" placeholder="例：10">
+              <span class="unit">基</span>
+            </span>
+            <span class="field-note">※ 最終的な見張り台数ではなく、これから新しく建設する数です。</span>
+          </label>
+
+          <label class="field">
+            <span class="field-label">セメント獲得量</span>
+            <span class="input-with-unit">
+              <input id="cementPerMinute" type="number" min="0" step="0.1" inputmode="decimal" placeholder="例：120">
+              <span class="unit">/分</span>
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <div id="inputError" class="input-message error-message" role="alert" hidden></div>
+      <p class="auto-note">入力すると計算結果が自動更新されます。</p>
+    </section>
+
+    <section id="resultCard" class="card result-card status-success" aria-live="polite">
+      <p class="card-kicker">計算結果</p>
+
+      <div id="normalResult">
+        <p id="resultStatus" class="result-status">セメントは足りています！</p>
+
+        <div class="result-main">
+          <span id="resultPrefix" class="result-prefix"></span>
+          <strong id="resultAmount" class="result-amount">81.2k</strong>
+          <span id="resultSuffix" class="result-suffix">余ります</span>
+        </div>
+
+        <div id="timeResult" class="time-result" hidden>
+          <p><span id="rateText">120 /分</span>で貯める場合</p>
+          <strong id="timeText">0分</strong>
+          <small id="minuteText"></small>
+          <p>で必要数に到達します。</p>
+        </div>
+      </div>
+
+      <div id="unknownResult" class="unknown-result" hidden>
+        <div class="warning-icon" aria-hidden="true">!</div>
+        <h3>正しい計算結果を表示できません</h3>
+        <p>
+          41基目以降の必要セメント量は現在データがありません。<br>
+          そのため、40基を超える建設・解体を含む場合は正しい集計を行うことができません。
+        </p>
+      </div>
+    </section>
+
+    <section id="summaryCard" class="card summary-card">
+      <h2 class="card-title">見張り台の変化</h2>
+
+      <div class="tower-flow" aria-label="見張り台数の変化">
+        <div class="flow-step">
+          <span>現在</span>
+          <strong id="flowCurrent">6基</strong>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step dismantling">
+          <span>解体</span>
+          <strong id="flowDemolish">2基</strong>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <span>解体後</span>
+          <strong id="flowAfterDemolish">4基</strong>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step building">
+          <span>建設</span>
+          <strong id="flowBuild">10基</strong>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step complete">
+          <span>完成</span>
+          <strong id="flowFinal">14基</strong>
+        </div>
+      </div>
+
+      <dl id="costSummary" class="cost-summary">
+        <div>
+          <dt>現在のセメント</dt>
+          <dd id="summaryOwned">249.2k</dd>
+        </div>
+        <div>
+          <dt>建設に使用</dt>
+          <dd id="summaryBuildCost">182.0k</dd>
+        </div>
+        <div>
+          <dt>解体で返還</dt>
+          <dd id="summaryRefund">14.0k</dd>
+        </div>
+        <div class="summary-total">
+          <dt id="summaryBalanceLabel">余り</dt>
+          <dd id="summaryBalance">81.2k</dd>
+        </div>
+      </dl>
+
+      <details id="detailsPanel" class="details-panel">
+        <summary>計算の詳細を見る</summary>
+        <div class="details-content">
+          <div class="detail-group">
+            <h3>建設の内訳</h3>
+            <div id="buildBreakdown" class="breakdown-list"></div>
+            <div class="breakdown-total">
+              <span>合計</span>
+              <strong id="buildBreakdownTotal">182.0k</strong>
+            </div>
+          </div>
+
+          <div class="detail-group">
+            <h3>解体による返還</h3>
+            <div id="refundBreakdown" class="breakdown-list"></div>
+            <div class="breakdown-total">
+              <span>合計返還</span>
+              <strong id="refundBreakdownTotal">14.0k</strong>
+            </div>
+            <p class="detail-note">
+              ※ 見張り台を解体すると、建設に使用したセメントの50％が返還されます。
+            </p>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section class="card reference-card">
+      <h2 class="card-title">見張り台建設に必要なセメント</h2>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">見張り台</th>
+              <th scope="col">1基の建設に必要</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1～5基目</td><td>10.5k</td></tr>
+            <tr><td>6～10基目</td><td>17.5k</td></tr>
+            <tr><td>11～15基目</td><td>21.0k</td></tr>
+            <tr><td>16～25基目</td><td>24.5k</td></tr>
+            <tr><td>26～30基目</td><td>28.0k</td></tr>
+            <tr><td>31～35基目</td><td>30.8k</td></tr>
+            <tr><td>36～40基目</td><td>36.4k</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="reference-note">
+        ※ 41基目以降は必要セメント量のデータがないため、現在は正しい計算を行うことができません。
+      </p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
