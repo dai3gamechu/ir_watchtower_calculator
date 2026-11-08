@@ -33,10 +33,7 @@ body {
   font-family:
     -apple-system, BlinkMacSystemFont, "Segoe UI", "Yu Gothic UI", "Yu Gothic",
     "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
-  background:
-    linear-gradient(rgba(8, 13, 17, 0.55), rgba(8, 13, 17, 0.7)),
-    url("gazou.png") center center / cover fixed no-repeat,
-    var(--bg-dark);
+  background: var(--bg-dark);
 }
 
 .page-overlay {
@@ -642,4 +639,66 @@ tbody tr:last-child td {
     padding-right: 12px;
     padding-left: 12px;
   }
+}
+
+
+/* DLS TOOL HUB Ver.1.0: theme and shared design. Calculator script unchanged. */
+html { background:#191b1f; }
+html[data-dls-initial-theme="light"] { background:#f2f3f5; }
+body[data-theme="dark"] {
+  color-scheme:dark;
+  --bg-dark:#191b1f; --panel:#25272c; --panel-strong:#292d33; --text:#e7e8eb;
+  --muted:#b1bac6; --line:#41454d; --accent:#59adba; --accent-dark:#8fd0d7;
+  --success:#81d2ad; --success-bg:#243d34; --warning:#ffba79; --warning-bg:#493a2d;
+  --danger:#ffaaaa; --danger-bg:#492f32; --shadow:0 8px 24px rgba(0,0,0,.14);
+  --field:#303238; --field-border:#555c65; --table-head:#343941;
+}
+body[data-theme="light"] {
+  color-scheme:light;
+  --bg-dark:#f2f3f5; --panel:#ffffff; --panel-strong:#ffffff; --text:#25272b;
+  --muted:#626d7c; --line:#d5d8dd; --accent:#237d87; --accent-dark:#236a74;
+  --success:#267450; --success-bg:#edf8f1; --warning:#a45c23; --warning-bg:#fff3e3;
+  --danger:#a03d3d; --danger-bg:#fff0f0; --shadow:0 7px 20px rgba(0,0,0,.05);
+  --field:#ffffff; --field-border:#cbd2dc; --table-head:#eaf0f3;
+}
+body[data-theme] { background:var(--bg-dark); color:var(--text); }
+.page-overlay { display:none; }
+.app-shell { width:min(920px, calc(100% - 36px)); padding:28px 0 52px; }
+.hero { margin-bottom:22px; color:var(--text); text-shadow:none; text-align:left; }
+.cement-heading-row { display:flex; align-items:flex-start; justify-content:space-between; gap:18px; }
+.cement-heading-text { min-width:0; }
+.hero h1 { color:var(--text); font-size:clamp(23px,2.8vw,31px); margin:0 0 5px; }
+.cement-version { font-size:13px; font-weight:650; color:var(--muted); margin:0 0 12px; }
+.hero-description { color:var(--muted); margin:0; opacity:1; font-size:14px; line-height:1.75; }
+.cement-video-link { display:inline-flex; flex-shrink:0; align-items:center; justify-content:center; gap:8px; border:1px solid var(--field-border); border-radius:9px; background:var(--field); color:var(--text); padding:11px 15px; font-size:13px; font-weight:750; text-decoration:none; white-space:nowrap; }
+.cement-video-link:hover { border-color:var(--accent); }
+.cement-video-link:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.card { border-color:var(--line); background:var(--panel); box-shadow:var(--shadow); backdrop-filter:none; }
+.section-title,.card-title,.result-suffix,.result-amount,.flow-step strong,.breakdown-row strong,.breakdown-total strong { color:var(--text); }
+.section-mark { background:var(--accent); }
+.input-with-unit input { background:var(--field); border-color:var(--field-border); color:var(--text); }
+.unit,.cost-summary dt { color:var(--muted); }
+.result-card.status-success { border-color:var(--success); background:linear-gradient(180deg,var(--panel-strong),var(--success-bg)); }
+.result-card.status-warning { border-color:var(--warning); background:linear-gradient(180deg,var(--panel-strong),var(--warning-bg)); }
+.result-card.status-unknown { border-color:var(--danger); background:linear-gradient(180deg,var(--panel-strong),var(--danger-bg)); }
+.unknown-result p { color:var(--text); }
+.flow-step { background:var(--field); border-color:var(--line); }
+/* Keep three semantically distinct stages across both themes. */
+body[data-theme="dark"] .flow-step.dismantling { background:#513039; border-color:#a75b71; }
+body[data-theme="dark"] .flow-step.building { background:#2b4558; border-color:#6489a5; }
+body[data-theme="dark"] .flow-step.complete { background:#29483b; border-color:#559d7a; }
+body[data-theme="light"] .flow-step.dismantling { background:#fadce0; border-color:#e9aab3; }
+body[data-theme="light"] .flow-step.building { background:#cee6f3; border-color:#91c5e1; }
+body[data-theme="light"] .flow-step.complete { background:#d0f1dc; border-color:#96ceaa; }
+.flow-arrow { color:var(--muted); }
+.breakdown-list,.table-wrap { background:var(--panel); border-color:var(--line); }
+.breakdown-row + .breakdown-row,th,td { border-color:var(--line); }
+th { background:var(--table-head); color:var(--text); }
+.details-panel summary { color:var(--accent-dark); }
+.cement-version-footer { text-align:center; font-size:12px; color:var(--muted); margin:25px 0 0; }
+@media(max-width:760px) {
+ .app-shell { padding:20px 0 38px; }
+ .cement-heading-row { flex-direction:column; gap:10px; }
+ .cement-video-link { align-self:flex-start; }
+ .hero h1 { font-size:24px; }
 }
